@@ -5,14 +5,15 @@
 [![reward](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/Unicatsolana/crack-128-big-numbers-fastest-python-7c7273eb-r2/reward.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb)
 
 Prime factorization of up to 128 integers below 2^62 in one Python 3.13
-standard-library program (`main.py` plus a 17.9 KB `table.bin`), built
+standard-library file (`main.py`, with its prime-product table
+embedded as base64 source text), built
 for speed against the 0.75 s per-test cap. This is entry 2; it replaces
 a first entry whose hardest local mix took 0.487 s.
 
 How it works:
 
 - One batch gcd against the primorial of all primes up to 30000
-  (stored in `table.bin`) strips every small factor of every input at
+  (embedded base64, decoded in 0.04 ms) strips every small factor of every input at
   once. A remainder below 30000^2 with no small factor left is prime
   outright, no primality test needed.
 - Primality is tiered deterministic Miller-Rabin for smaller numbers
@@ -22,7 +23,7 @@ How it works:
   proven 7-base Miller-Rabin set at every size tested (71 us vs 106 us
   for a 62-bit prime on the build machine).
 - When at least 24 composites remain, one more batch gcd against the
-  product of the primes in (30000, 100000] (the rest of `table.bin`)
+  product of the primes in (30000, 100000] (the rest of the table)
   strips medium factors before rho starts.
 - Remaining composites are factored by Pollard-Brent grouped by CRT:
   several composites share one rho sequence modulo their product
